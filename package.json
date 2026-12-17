@@ -1,0 +1,24 @@
+{
+  "name": "give-upstream",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild web/app.js web/island.jsx web/style.css --bundle --platform=browser --format=esm --external:./island.js --outdir=dist --loader:.woff2=file --loader:.webp=file --asset-names=[name] --minify && node -e \"require('fs').copyFileSync('web/index.html','dist/index.html')\"",
+    "test": "node --test tests/*.test.js",
+    "start": "python -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@remotion/player": "4.0.550",
+    "genlayer-js": "2.2.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

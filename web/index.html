@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give Upstream · Open-source funding</title>
+<meta name="theme-color" content="#f9faf3">
+<meta name="description" content="Fund the maintainers behind the open-source packages you use. Review code evidence and follow each funding round on GenLayer StudioNet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23057053' d='M14 31V18Q0 18 0 4Q14 4 16 14Q17 1 32 1Q32 17 18 18V31Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="width head">
+<a class="brand" href="#home" aria-label="Give Upstream home"><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M17.5 38v-8L4 22v-7l13.5 8V13L11 19l-4-4L20 2l13 13-4 4-6.5-6v10L36 15v7l-13.5 8v8z"/></svg>Give Upstream</a>
+<nav id="links"><a href="#home">Home</a><a href="#rounds">Rounds</a><a href="#consensus">AI consensus</a><a href="#activity">Activity<span id="pending"></span></a><a href="#guide">How it works</a></nav>
+<div class="actions"><button data-do="contract" class="network"><b></b>StudioNet</button><button data-do="wallet" class="solid" id="wallet"><i data-icon="wallet"></i>Connect wallet</button><button data-do="menu" id="menu" aria-label="Navigation" aria-expanded="false"><i data-icon="menu"></i></button></div>
+</div></header>
+<main tabindex="-1">
+<div id="landing" data-page="home" hidden>
+<section class="width hero">
+<div class="intro"><h1>Fund the roots<br>of <em>open source.</em></h1>
+<p>Reward the maintainers behind the npm packages you use. GenLayer validators check the code and determine each package’s share.</p>
+<div class="buttons"><a href="#rounds" class="solid">Explore rounds <i data-icon="arrow"></i></a><a href="#create" class="light"><i data-icon="plus"></i>Start a round</a></div>
+</div>
+<figure id="art" aria-label="A branching voxel tree growing on a floating island"><svg class="terrain" viewBox="0 0 800 700" aria-hidden="true"></svg><div id="tree"></div><button id="motion" aria-label="Pause animation" title="Pause animation"><i data-icon="pause"></i></button></figure>
+</section>
+<a class="width proof" href="#consensus"><span class="proofLabel"><i data-icon="branch"></i>AI consensus</span><span id="proofSummary">Reading the onchain preview…</span><span class="proofLink">Inspect result <i data-icon="arrow"></i></span></a>
+</div>
+<section class="width list" data-page="rounds" hidden><div class="sectionhead"><h2>Funding rounds</h2><a href="#create" class="solid"><i data-icon="plus"></i>Start a round</a></div><div class="tabs" id="roundTabs"><a href="#rounds">All rounds</a><a href="#rounds/my"><i data-icon="wallet"></i>My rounds</a></div>
+<div class="sectionhead filters"><p id="count">Finalized onchain records</p><div class="actions"><div id="filter" role="group" aria-label="Filter rounds by phase"></div><button class="square" data-do="refresh" aria-label="Refresh rounds" title="Refresh rounds"><i data-icon="refresh"></i></button></div></div><div id="results" aria-live="polite">Reading finalized rounds from StudioNet…</div></section>
+<section class="width" id="detail" data-page="round" hidden></section>
+<section class="width" data-page="activity" hidden><h2>Transaction activity</h2><p>Transactions sent from this browser on GenLayer StudioNet.</p><div id="history" aria-live="polite"></div></section>
+<section class="width" data-page="create" hidden><div class="createLayout"><div><h2>Start a round</h2><p>Choose the packages to fund and the applications that use them. Your wallet becomes the sponsor.</p><a class="url" href="#guide">How funding works <i data-icon="arrow"></i></a></div><div id="creation"></div></div></section>
+<section class="width" data-page="consensus" hidden>
+<div class="sectionhead"><h2>AI consensus</h2><form id="lookup"><input name="hash" aria-label="Review transaction hash" autocomplete="off" placeholder="Review transaction hash · 0x…" required pattern="0x[0-9a-fA-F]{64}"><button class="solid">Look up</button></form></div>
+<div id="report" aria-live="polite"></div></section>
+<section class="width guide" data-page="guide" hidden><h2>How it works</h2><div>
+<details open><summary>Fund a round</summary><p>Choose eligible npm packages and pin the applications that use them to exact GitHub commits. Set the time windows and deposit test GEN from your wallet.</p></details>
+<details><summary>Prove a package is used</summary><p>Maintainers register a wallet through the npm-linked repository and cite a line of code. GenLayer validators fetch the files and check whether the package powers a feature. Each qualifying application earns the package one point.</p></details>
+<details><summary>Challenge and respond</summary><p>During review, another wallet can point to evidence of example-only usage. Maintainers have a separate window to respond with additional evidence at the same commit.</p></details>
+<details><summary>Collect the allocation</summary><p>Once both windows close, anyone can finalize. Each library receives its share by points. The sponsor can withdraw the remainder, including the whole pool if no claims qualify. Only acknowledge a transfer once you see the credit in your wallet.</p></details><div class="actions tools"><a href="#rounds" class="solid">Explore rounds</a><a href="#consensus" class="light">See AI consensus</a></div></div></section>
+</main>
+<footer><div class="width"><strong>Give Upstream</strong><span>GenLayer StudioNet · Test GEN only</span><button data-do="contract">Contract details <i data-icon="box"></i></button></div></footer>
+<dialog aria-labelledby="modalTitle"><div id="dialogContent"></div><button class="square close" aria-label="Close" data-do="close"><i data-icon="close"></i></button></dialog>
+<div id="notice" role="status" hidden></div>
+</body></html>
