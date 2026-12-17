@@ -4,10 +4,13 @@ import {readFileSync} from 'node:fs'
 import vm from 'node:vm'
 
 // Exercise the real handlers with inert DOM nodes and no wallet signing.
-function app(net){
+function app(net,{reducedMotion=false}={}){
   const nodes=new Map(),handlers={}
   const node=key=>{
-    if(!nodes.has(key))nodes.set(key,{children:[],classList:{toggle(){},contains(){return false}},setAttribute(){},innerHTML:'',textContent:'',disabled:false})
+    if(!nodes.has(key)){
+      const classes=new Set(),attributes={}
+      nodes.set(key,{children:[],dataset:{},classList:{toggle(name,force){const next=force??!classes.has(name);if(next)classes.add(name);else classes.delete(name);return next},contains:name=>classes.has(name),add:name=>classes.add(name),remove:name=>classes.delete(name)},attributes,setAttribute(name,value){attributes[name]=value},querySelector:selector=>node(key+selector),innerHTML:'',textContent:'',disabled:false,title:''})
+    }
     return nodes.get(key)
   }
   const dialog=node('dialog')
@@ -17,6 +20,7 @@ function app(net){
   const context=vm.createContext({
     document:{querySelector:node,querySelectorAll:()=>[],addEventListener:(name,fn)=>{handlers[name]=fn}},
     window:{addEventListener(){},dispatchEvent(){}},history:{},location:{hash:'#home'},
+    matchMedia:()=>({matches:reducedMotion,addEventListener(){}}),
     setInterval(){},setTimeout(){},clearTimeout(){},Event,console,
     network:()=>net,canonical:'0xcontract'
   })
@@ -24,6 +28,38 @@ function app(net){
   vm.runInContext(source.slice(source.indexOf('const $='),source.lastIndexOf('route()')),context)
   return {context,dialog,node,click:action=>handlers.click({target:{closest:()=>({dataset:{do:action}})}})}
 }
+
+test('CSS island fallback animates without WebGL and the control pauses it',()=>{
+  const ui=app({}, {reducedMotion:true})
+  ui.node('#tree').classList.add('fallback-motion')
+  assert.equal(ui.node('#tree').classList.contains('paused'),true)
+  assert.equal(ui.node('#tree').classList.contains('motion-opt-in'),false)
+  ui.click('motion')
+  assert.equal(ui.node('#tree').classList.contains('paused'),false)
+  assert.equal(ui.node('#tree').classList.contains('motion-opt-in'),true)
+  assert.equal(ui.node('#motion').attributes['aria-label'],'Pause animation')
+  ui.click('motion')
+  assert.equal(ui.node('#tree').classList.contains('paused'),true)
+  assert.equal(ui.node('#tree').classList.contains('motion-opt-in'),false)
+  assert.equal(ui.node('#motion').attributes['aria-label'],'Play animation')
+  const css=readFileSync('web/style.css','utf8')
+  assert.match(css,/#tree\.fallback-motion:not\(\.webgl\)\{animation:island-drift/)
+  assert.match(css,/#tree\.fallback-motion\.motion-opt-in:not\(\.webgl\)\{animation: island-drift/)
+  assert.match(css,/@keyframes island-drift/)
+  assert.match(css,/@media\(prefers-reduced-motion:reduce\)\{#tree\.fallback-motion:not\(\.motion-opt-in\)\{animation:none\}\}/)
+})
+
+test('CSS island fallback starts gently and the control pauses and resumes it',()=>{
+  const ui=app({})
+  ui.node('#tree').classList.add('fallback-motion')
+  assert.equal(ui.node('#tree').classList.contains('paused'),false)
+  ui.click('motion')
+  assert.equal(ui.node('#tree').classList.contains('paused'),true)
+  assert.equal(ui.node('#motion').attributes['aria-label'],'Play animation')
+  ui.click('motion')
+  assert.equal(ui.node('#tree').classList.contains('paused'),false)
+  assert.equal(ui.node('#motion').attributes['aria-label'],'Pause animation')
+})
 
 test('late contract reads cannot unlock a newer wallet request',async()=>{
   let finishRead,finishConnect

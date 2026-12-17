@@ -9,7 +9,7 @@ function createScene(canvas){
   const scale=Math.min(1,Math.max(.5,document.querySelector('#art').clientWidth*devicePixelRatio/1080))
   renderer.setSize(Math.round(1080*scale),Math.round(900*scale),false)
   canvas.addEventListener('webglcontextlost',()=>{
-    playing=false;sync();root.classList.remove('loaded');canvas.style.visibility='hidden';button.hidden=true
+    playing=false;sync();root.classList.remove('loaded','webgl');canvas.style.visibility='hidden'
   })
   renderer.shadowMap.enabled=true
   renderer.shadowMap.type=T.PCFShadowMap
@@ -174,6 +174,7 @@ function Island(){
   return <canvas ref={canvas} aria-hidden="true"/>
 }
 if(document.createElement('canvas').getContext('webgl2')){
+  root.classList.add('webgl')
   createRoot(root).render(<Player ref={player} component={Island} compositionWidth={1080} compositionHeight={900}
     autoPlay={!reduced.matches} durationInFrames={240} fps={24} loop numberOfSharedAudioTags={0} initiallyMuted controls={false} clickToPlay={false} doubleClickToFullscreen={false} style={{width:'100%',height:'100%'}}/>)
   button.onclick=()=>{playing=!playing;sync()}
@@ -181,4 +182,4 @@ if(document.createElement('canvas').getContext('webgl2')){
   document.addEventListener('visibilitychange',sync)
   new MutationObserver(sync).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']})
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(root)
-}else button.hidden=true
+}

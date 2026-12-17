@@ -50,11 +50,11 @@ npm start
 
 Open <http://127.0.0.1:4173/>. The build bundles the frontend into `dist/`; the start script serves that static output. Rebuild after changing files in `web/`.
 
-The landing-page animation uses Three.js and Remotion Player, respects reduced-motion preferences, and has a static WebP fallback. Review Remotion's license requirements before commercial distribution.
+The landing-page island animates with WebGL2 when available and falls back to a lightweight CSS float over a static WebP image on browsers without WebGL2. The pause/play control works in either mode, and reduced-motion preferences are respected. Review Remotion's license requirements before commercial distribution.
 
 ## Deploy to Vercel
 
-This project builds to a static site and does not require a custom backend or server functions.
+This project builds to a static site and does not require a custom backend or server functions. The root [`vercel.json`](vercel.json) runs the production bundle and publishes `dist/`. In Vercel project settings, set **Root Directory** to `.` (repository root), not `web/`; the package manifest and build configuration live at the repository root.
 
 | Vercel setting | Value |
 | --- | --- |

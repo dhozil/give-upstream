@@ -17,6 +17,11 @@ dialog{width:min(94vw,540px);max-height:89dvh;padding:36px;border:0;border-radiu
 @media(prefers-reduced-motion:reduce){button,a{transition:none}.solid:hover{transform:none}}
 
 #tree:not(.loaded){background:url('./island.webp') center / contain no-repeat}
+#tree.fallback-motion:not(.webgl){animation:island-drift 7s ease-in-out infinite;transform-origin:50% 54%}
+#tree.fallback-motion.motion-opt-in:not(.webgl){animation: island-drift 7s ease-in-out infinite!important}
+#tree.fallback-motion.paused{animation-play-state:paused}
+@keyframes island-drift{0%,100%{transform:translate3d(0,0,0) rotate(-1deg)}50%{transform:translate3d(0,-9px,0) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){#tree.fallback-motion:not(.motion-opt-in){animation:none}}
 
 /* Routed pages */
 body{min-height:100svh;display:flex;flex-direction:column}

@@ -4,6 +4,16 @@ const icons={branch:'M9 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM6 9v6m3 3a3 3 0 1 1-6 0 3
 const icon=k=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+icons[k]+'"/></svg>'
 document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
 
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)'),motionTree=$('#tree'),motionButton=$('#motion')
+function setFallbackMotion(paused){
+  motionTree.classList.toggle('paused',paused)
+  motionTree.classList.toggle('motion-opt-in',reduceMotion.matches&&!paused)
+  const label=paused?'Play animation':'Pause animation'
+  motionButton.setAttribute('aria-label',label);motionButton.title=label
+  const path=motionButton.querySelector('path');if(path)path.setAttribute('d',paused?icons.play:icons.pause)
+}
+setFallbackMotion(reduceMotion.matches)
+reduceMotion.addEventListener?.('change',event=>setFallbackMotion(event.matches))
 
 const net=network(), dialog=$('dialog'), providers=new Map(), pending=['pending','accepted','unverified']
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
@@ -398,6 +408,11 @@ document.addEventListener('click',async e=>{
   if(!op||busy)return
   let ownsBusy=false
   try{
+    if(op==='motion'){
+      if(motionTree.classList.contains('webgl'))return
+      setFallbackMotion(!motionTree.classList.contains('paused'))
+      return
+    }
     if(op==='wallet')return walletDialog()
     if(op==='retry')return walletDialog(resume)
     if(op==='disconnect')return location.reload()
